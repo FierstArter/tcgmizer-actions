@@ -3,19 +3,19 @@ name: Build Browser Extensions
 on:
   push:
     branches: [main]
-  workflow_dispatch: # Adds a manual "Run workflow" button in the Actions tab
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: '22'
+          node-version: '24'
           cache: 'npm'
 
       - name: Install dependencies and build
@@ -26,18 +26,16 @@ jobs:
       - name: Package Chrome and Firefox builds
         run: |
           mkdir -p artifacts
-          # Zip the built Chrome and Firefox output directories
           for dir in dist/* build/*; do
             if [ -d "$dir" ]; then
               name=$(basename "$dir")
               (cd "$dir" && zip -r "../../artifacts/tcgmizer-${name}.zip" .)
             fi
           done
-          # Grab any pre-packaged .zip or .xpi files if npm run build already created them
           find . -maxdepth 2 \( -name "*.zip" -o -name "*.xpi" \) ! -path "./artifacts/*" -exec cp {} artifacts/ \;
 
       - name: Upload build artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: tcgmizer-extensions
           path: artifacts/*
