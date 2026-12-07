@@ -35,7 +35,7 @@ jobs:
           find . -maxdepth 2 \( -name "*.zip" -o -name "*.xpi" \) ! -path "./artifacts/*" -exec cp {} artifacts/ \;
 
       - name: Upload build artifacts
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: tcgmizer-extensions
           path: artifacts/*
